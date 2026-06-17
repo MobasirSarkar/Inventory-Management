@@ -26,6 +26,15 @@ def create_app() -> Flask:
         response.headers["Access-Control-Allow-Methods"] = "GET,PUT,POST,DELETE,OPTIONS"
         return response
 
+    @app.route("/", methods=["GET"])
+    def index():
+        """Root endpoint returning service identity for deployment checkers."""
+        return {
+            "status": "online", 
+            "service": "NexusFlow API Gateway", 
+            "version": "1.0.0"
+        }, 200
+
     # 3. Register V1 API blueprints
     from app.api.v1.products import products_bp
     from app.api.v1.customers import customers_bp
@@ -70,6 +79,16 @@ def create_app() -> Flask:
         return error_response(
             message="A database constraint conflict occurred (possibly duplicate unique key)", 
             status_code=409
+        )
+
+    from werkzeug.exceptions import HTTPException
+
+    @app.errorhandler(HTTPException)
+    def handle_http_exception(e: HTTPException):
+        """Map standard Werkzeug HTTP exceptions (like 404 Not Found) to custom JSON payloads."""
+        return error_response(
+            message=e.description or "HTTP error occurred",
+            status_code=e.code or 400
         )
 
     @app.errorhandler(Exception)
