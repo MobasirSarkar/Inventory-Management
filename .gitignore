@@ -1,0 +1,87 @@
+# ==============================================================================
+# NexusFlow Root .gitignore
+# Production-level handling of build outputs, local database, secrets, and caches
+# ==============================================================================
+
+# 1. Environment Secrets & Credentials
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+secrets.json
+
+# 2. Database & Data Volumes (Local Dev Persistence)
+data/
+postgres_data/
+valkey_data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# 3. Python Backend (Virtual Envs, Cache, and Compiled files)
+backend/__pycache__/
+backend/**/*.py[cod]
+backend/*$py.class
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+backend/.venv/
+backend/venv/
+backend/env/
+backend/ENV/
+backend/build/
+backend/dist/
+backend/*.egg-info/
+backend/.mypy_cache/
+backend/.ruff_cache/
+
+# 4. Next.js Frontend (Dependencies, Build Outputs, and Logs)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.docusaurus/
+frontend/.cache/
+frontend/tsconfig.tsbuildinfo
+frontend/.next-env.d.ts
+
+# 5. Package Managers & Dependency Lock files
+# (Omitted if we explicitly check them in, but we ignore local manager states)
+.pnpm-store/
+.npm/
+.yarn/
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+npm-debug.log*
+
+# 6. Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# 7. IDE & Editor Specific Configuration
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+.project
+.classpath
+.settings/
