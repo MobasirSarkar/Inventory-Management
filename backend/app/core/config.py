@@ -16,6 +16,9 @@ class Settings(BaseModel):
 
     @property
     def database_url(self) -> str:
-        return f"postgresql+psycopg://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        query = ""
+        if self.DB_HOST not in ("localhost", "127.0.0.1", "postgres", "inventory_postgres"):
+            query = "?sslmode=require"
+        return f"postgresql+psycopg://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}{query}"
 
 settings = Settings()
